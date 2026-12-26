@@ -4,6 +4,8 @@ Bindings to [NanoVG](https://github.com/memononen/nanovg) for OBNC (Oberon-07),
 using SDL3 and OpenGL 3 Core. The project is a separate library layered on top
 of the sibling `oberon-sdl3` repository.
 
+![NvgDemo: NanoVG + OpenGL 3.3 Core + SDL3 rendered with Oberon-07 bindings](examples/NvgDemo.png)
+
 ## Modules
 
 - `NanoVG` — low-level binding with explicit `Context`/`Framebuffer` handles,
