@@ -1,4 +1,4 @@
-MODULE NVG;
+MODULE Nvg;
 
   IMPORT NanoVG;
 
@@ -643,4 +643,4 @@ MODULE NVG;
     NanoVG.DebugDumpPathCache(ctx)
   END DebugDumpPathCache;
 
-END NVG.
+END Nvg.

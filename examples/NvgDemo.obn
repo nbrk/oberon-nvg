@@ -1,14 +1,14 @@
-MODULE NVGDemo;
+MODULE NvgDemo;
 
-  IMPORT SDL, NVG, Out;
+  IMPORT SDL, Nvg, Out;
 
   VAR
     window, glctx: SDL.Object;
     event: SDL.Event;
-    ctx: NVG.Context;
-    bg, fg, accent: NVG.Color;
-    grad: NVG.Paint;
-    font: NVG.Font;
+    ctx: Nvg.Context;
+    bg, fg, accent: Nvg.Color;
+    grad: Nvg.Paint;
+    font: Nvg.Font;
     running: BOOLEAN;
     w, h: INTEGER;
     wr, hr, dummy: REAL;
@@ -23,15 +23,15 @@ MODULE NVGDemo;
                             SDL.WindowResizable + SDL.WindowOpenGL);
     glctx := SDL.NewGLContext(window);
     SDL.SetGLSwapInterval(1);
-    ctx := NVG.CreateContext(NVG.CreateAntialias + NVG.CreateStencilStrokes);
-    font := NVG.CreateFont(ctx, "sans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf");
+    ctx := Nvg.CreateContext(Nvg.CreateAntialias + Nvg.CreateStencilStrokes);
+    font := Nvg.CreateFont(ctx, "sans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf");
 
-    NVG.RGBA(20, 28, 48, 255, bg);
-    NVG.RGBA(235, 240, 250, 255, fg);
-    NVG.RGBA(70, 150, 230, 255, accent);
-    NVG.LinearGradient(ctx, 80.0, 80.0, 520.0, 260.0, accent, bg, grad);
-    NVG.FontFaceId(ctx, font);
-    NVG.FontSize(ctx, 28.0);
+    Nvg.RGBA(20, 28, 48, 255, bg);
+    Nvg.RGBA(235, 240, 250, 255, fg);
+    Nvg.RGBA(70, 150, 230, 255, accent);
+    Nvg.LinearGradient(ctx, 80.0, 80.0, 520.0, 260.0, accent, bg, grad);
+    Nvg.FontFaceId(ctx, font);
+    Nvg.FontSize(ctx, 28.0);
 
     running := TRUE;
     WHILE running DO
@@ -52,37 +52,37 @@ MODULE NVGDemo;
 
       SDL.WindowSizeInPixels(window, w, h);
       wr := FLT(w); hr := FLT(h);
-      NVG.BeginFrame(ctx, wr, hr, 1.0);
-      NVG.FillColor(ctx, bg);
-      NVG.BeginPath(ctx);
-      NVG.Rect(ctx, 0.0, 0.0, wr, hr);
-      NVG.Fill(ctx);
+      Nvg.BeginFrame(ctx, wr, hr, 1.0);
+      Nvg.FillColor(ctx, bg);
+      Nvg.BeginPath(ctx);
+      Nvg.Rect(ctx, 0.0, 0.0, wr, hr);
+      Nvg.Fill(ctx);
 
-      NVG.BeginPath(ctx);
-      NVG.RoundedRect(ctx, 60.0, 70.0, 360.0, 150.0, 24.0);
-      NVG.FillPaint(ctx, grad);
-      NVG.Fill(ctx);
-      NVG.StrokeColor(ctx, fg);
-      NVG.StrokeWidth(ctx, 3.0);
-      NVG.Stroke(ctx);
+      Nvg.BeginPath(ctx);
+      Nvg.RoundedRect(ctx, 60.0, 70.0, 360.0, 150.0, 24.0);
+      Nvg.FillPaint(ctx, grad);
+      Nvg.Fill(ctx);
+      Nvg.StrokeColor(ctx, fg);
+      Nvg.StrokeWidth(ctx, 3.0);
+      Nvg.Stroke(ctx);
 
-      NVG.BeginPath(ctx);
-      NVG.Circle(ctx, 620.0, 145.0, 58.0);
-      NVG.RGBA(240, 180, 60, 255, accent);
-      NVG.FillColor(ctx, accent);
-      NVG.Fill(ctx);
+      Nvg.BeginPath(ctx);
+      Nvg.Circle(ctx, 620.0, 145.0, 58.0);
+      Nvg.RGBA(240, 180, 60, 255, accent);
+      Nvg.FillColor(ctx, accent);
+      Nvg.Fill(ctx);
 
-      NVG.FillColor(ctx, fg);
-      dummy := NVG.Text(ctx, 60.0, 300.0, "NanoVG + OpenGL 3.3 Core + SDL3");
-      dummy := NVG.Text(ctx, 60.0, 342.0, "Oberon-07 bindings");
-      NVG.EndFrame(ctx);
+      Nvg.FillColor(ctx, fg);
+      dummy := Nvg.Text(ctx, 60.0, 300.0, "NanoVG + OpenGL 3.3 Core + SDL3");
+      dummy := Nvg.Text(ctx, 60.0, 342.0, "Oberon-07 bindings");
+      Nvg.EndFrame(ctx);
       SDL.SwapGLWindow(window);
       SDL.Delay(16)
     END;
 
-    NVG.DestroyContext(ctx);
+    Nvg.DestroyContext(ctx);
     SDL.DestroyGLContext(glctx);
     SDL.Destroy(window);
     SDL.Quit;
     Out.String("nvg demo finished"); Out.Ln
-  END NVGDemo.
+  END NvgDemo.

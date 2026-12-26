@@ -1,25 +1,25 @@
 MODULE APITest;
 
-  IMPORT NVG, Out;
+  IMPORT Nvg, Out;
 
   VAR
-    q: NVG.Color;
-    m: NVG.Matrix;
+    q: Nvg.Color;
+    m: Nvg.Matrix;
     x, y: REAL;
 
   BEGIN
-    NVG.RGB(255, 128, 0, q);
+    Nvg.RGB(255, 128, 0, q);
     ASSERT((q.r > 0.9) & (q.g > 0.4) & (q.g < 0.6));
-    NVG.RGBAf(0.1, 0.2, 0.3, 0.4, q);
+    Nvg.RGBAf(0.1, 0.2, 0.3, 0.4, q);
     ASSERT(q.a > 0.3);
 
-    NVG.TransformIdentity(m);
-    NVG.TransformRotate(m, NVG.DegToRad(90.0));
-    NVG.TransformPoint(m, 1.0, 0.0, x, y);
+    Nvg.TransformIdentity(m);
+    Nvg.TransformRotate(m, Nvg.DegToRad(90.0));
+    Nvg.TransformPoint(m, 1.0, 0.0, x, y);
     ASSERT((x < 0.1) & (x > -0.1) & (y > 0.9));
 
-    NVG.TransformIdentity(m);
-    ASSERT(NVG.TransformInverse(m, m));
+    Nvg.TransformIdentity(m);
+    ASSERT(Nvg.TransformInverse(m, m));
 
     (* No current GL context: high-level CreateContext must fail via ASSERT. *)
     Out.String("nvg api ok"); Out.Ln

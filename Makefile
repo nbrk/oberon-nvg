@@ -17,7 +17,7 @@ OBNC_RUNTIME := $(OBNC_LIBDIR)/OBNC.o
 OBNC_STDLIB := $(OBNC_LIBDIR)/Out.o
 
 ARCHIVE := libnanovg.a
-OBNC_OBJECTS := .obnc/NVG.obn.o
+OBNC_OBJECTS := .obnc/Nvg.obn.o
 C_OBJECTS := .obnc/nanovg.o .obnc/nanovg_gl_impl.o .obnc/nanovg_impl.o
 SDL_STAMP := .obnc/sdl3-import.stamp
 SDL_HEADERS := SDL.h SDL3.h
@@ -37,8 +37,8 @@ $(ARCHIVE): $(C_OBJECTS) $(OBNC_OBJECTS)
 .obnc/NanoVG.h .obnc/NanoVG.c &: NanoVG.obn | .obnc-dir
 	$(OBNC_COMPILE) NanoVG.obn
 
-.obnc/NVG.h .obnc/NVG.c &: NVG.obn .obnc/NanoVG.h | .obnc-dir
-	$(OBNC_COMPILE) NVG.obn
+.obnc/Nvg.h .obnc/Nvg.c &: Nvg.obn .obnc/NanoVG.h | .obnc-dir
+	$(OBNC_COMPILE) Nvg.obn
 
 $(SDL_STAMP): | .obnc-dir
 	@test -f $(SDL3_DIR)/libsdl3.a || { echo "missing $(SDL3_DIR)/libsdl3.a"; exit 1; }
@@ -62,7 +62,7 @@ $(SDL_STAMP): | .obnc-dir
 .obnc/nanovg_impl.o: src/nanovg_impl.c .obnc/NanoVG.h vendor/nanovg/nanovg.h vendor/nanovg/nanovg_gl.h vendor/nanovg/nanovg_gl_utils.h | .obnc-dir
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
-.obnc/NVG.obn.o: .obnc/NVG.c .obnc/NVG.h .obnc/NanoVG.h | .obnc-dir
+.obnc/Nvg.obn.o: .obnc/Nvg.c .obnc/Nvg.h .obnc/NanoVG.h | .obnc-dir
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
 .obnc/PixelProbe.sym .obnc/PixelProbe.h: .obnc/PixelProbe.c
@@ -97,7 +97,7 @@ test: tests/bin/LifecycleTest tests/bin/APITest
 test-gl: tests/bin/RenderTest
 	SDL_VIDEODRIVER=offscreen SDL_AUDIODRIVER=dummy ./tests/bin/RenderTest
 
-examples: examples/NVGDemo
+examples: examples/NvgDemo
 
 clean:
-	rm -rf $(ARCHIVE) .obnc tests/bin examples/NVGDemo
+	rm -rf $(ARCHIVE) .obnc tests/bin examples/NvgDemo

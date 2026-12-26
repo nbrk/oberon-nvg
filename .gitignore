@@ -1,5 +1,5 @@
 .obnc/
 tests/bin/
-examples/NVGDemo
+examples/NvgDemo
 libnanovg.a
 *.o

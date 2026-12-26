@@ -9,12 +9,12 @@ of the sibling `oberon-sdl3` repository.
 - `NanoVG` — low-level binding with explicit `Context`/`Framebuffer` handles,
   `VAR ok: BOOLEAN` on operations that can fail, byte-length string parameters,
   and integer resource IDs for images and fonts.
-- `NVG` — high-level binding with `ASSERT`-based failures and NUL-terminated
+- `Nvg` — high-level binding with `ASSERT`-based failures and NUL-terminated
   `ARRAY OF CHAR` string parameters.
 
 The two layers deliberately use the same types and procedure names. String
 functions in `NanoVG` take the pointer/length form needed by OBNC's C bridge;
-`NVG` supplies lengths from Oberon strings. Text position and line-breaking
+`Nvg` supplies lengths from Oberon strings. Text position and line-breaking
 results use byte offsets into the supplied UTF-8 string. `Matrix` is an
 `ARRAY 6 OF REAL` in the C order `a, b, c, d, e, f`.
 
@@ -27,7 +27,7 @@ Requirements: OBNC 0.17.x, a C compiler, SDL3 development files, and a built
 make                 # build libnanovg.a
 make test            # headless lifecycle/API tests
 make test-gl         # offscreen OpenGL 3.3 render + text + pixel check
-make examples        # build examples/NVGDemo
+make examples        # build examples/NvgDemo
 ```
 
 The build copies the generated SDL3 headers and OBNC symbol metadata from
@@ -55,7 +55,7 @@ destroyed handles.
 
 Only OpenGL 3 Core is supported. `CreateContext` fails when no GL context is
 current or when a required GL procedure is unavailable. The binding separates
-`NanoVG` from `NVG`; use `NanoVG` when you need to inspect `ok`, and `NVG` for
+`NanoVG` from `Nvg`; use `NanoVG` when you need to inspect `ok`, and `Nvg` for
 the ordinary application path.
 
 ## Vendored source
