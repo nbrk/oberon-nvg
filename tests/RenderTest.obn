@@ -1,0 +1,58 @@
+MODULE RenderTest;
+
+  IMPORT SDL, NVG, PixelProbe, Out;
+
+  VAR
+    window, glctx: SDL.Object;
+    ctx: NVG.Context;
+    fb: NVG.Framebuffer;
+    c: NVG.Color;
+    font: NVG.Font;
+    dummy: REAL;
+    r, g, b, a: INTEGER;
+
+  BEGIN
+    SDL.Init(SDL.InitVideo + SDL.InitEvents);
+    SDL.SetGLAttribute(SDL.GLAttrContextMajorVersion, 3);
+    SDL.SetGLAttribute(SDL.GLAttrContextMinorVersion, 3);
+    SDL.SetGLAttribute(SDL.GLAttrContextProfileMask, SDL.GLProfileCore);
+    SDL.SetGLAttribute(SDL.GLAttrDoubleBuffer, 1);
+    window := SDL.NewWindow("nvg render", 64, 64, SDL.WindowHidden + SDL.WindowOpenGL);
+    glctx := SDL.NewGLContext(window);
+
+    ctx := NVG.CreateContext(NVG.CreateAntialias + NVG.CreateStencilStrokes);
+    ASSERT(ctx # NIL);
+
+    fb := NVG.CreateFramebuffer(ctx, 8, 8, NVG.ImagePremultiplied);
+    ASSERT(fb # NIL);
+    NVG.BindFramebuffer(fb);
+
+    NVG.BeginFrame(ctx, 8.0, 8.0, 1.0);
+    NVG.RGBA(255, 0, 0, 255, c);
+    NVG.BeginPath(ctx);
+    NVG.Rect(ctx, 0.0, 0.0, 8.0, 8.0);
+    NVG.FillColor(ctx, c);
+    NVG.Fill(ctx);
+    font := NVG.CreateFont(ctx, "sans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf");
+    ASSERT(font >= 0);
+    ASSERT(NVG.FindFont(ctx, "sans") = font);
+    NVG.FontFaceId(ctx, font);
+    NVG.FontSize(ctx, 5.0);
+    NVG.FillColor(ctx, c);
+    dummy := NVG.Text(ctx, 0.0, 6.0, "A");
+    NVG.EndFrame(ctx);
+
+    PixelProbe.ReadPixel(4, 4, r, g, b, a);
+    ASSERT(r > 200);
+    ASSERT(g < 50);
+    ASSERT(b < 50);
+    ASSERT(a > 200);
+
+    NVG.BindFramebuffer(NIL);
+    NVG.DestroyFramebuffer(fb);
+    NVG.DestroyContext(ctx);
+    SDL.DestroyGLContext(glctx);
+    SDL.Destroy(window);
+    SDL.Quit;
+    Out.String("nvg GL render ok"); Out.Ln
+  END RenderTest.

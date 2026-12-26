@@ -1,0 +1,7 @@
+MODULE PixelProbe;
+
+  PROCEDURE ReadPixel*(x, y: INTEGER; VAR r, g, b, a: INTEGER);
+  BEGIN
+  END ReadPixel;
+
+END PixelProbe.

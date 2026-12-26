@@ -1,0 +1,37 @@
+MODULE LifecycleTest;
+
+  IMPORT NanoVG, Out;
+
+  VAR
+    ok: BOOLEAN;
+    c: NanoVG.Color;
+    m: NanoVG.Matrix;
+    a, d, h: REAL;
+    gp: ARRAY 2 OF NanoVG.GlyphPosition;
+    tr: ARRAY 2 OF NanoVG.TextRow;
+
+  BEGIN
+    ASSERT(NanoVG.DegToRad(180.0) > 3.14);
+    ASSERT(NanoVG.RadToDeg(3.14159265) > 179.9);
+    NanoVG.RGB(1, 2, 3, c);
+    ASSERT(c.r <= 1.0);
+
+    ASSERT(NanoVG.CreateContext(NanoVG.CreateAntialias, ok) = NIL);
+    ASSERT(~ok);
+    NanoVG.DestroyContext(NIL);
+    NanoVG.DestroyFramebuffer(NIL);
+
+    NanoVG.TransformIdentity(m);
+    ASSERT(m[0] = 1.0);
+    ASSERT(m[1] = 0.0);
+    ASSERT(m[4] = 0.0);
+    NanoVG.TransformTranslate(m, 10.0, 20.0);
+    ASSERT(m[4] = 10.0);
+    ASSERT(m[5] = 20.0);
+
+    NanoVG.TextMetrics(NIL, a, d, h);
+    ASSERT(a = 0.0);
+    ASSERT(NanoVG.TextGlyphPositions(NIL, 0.0, 0.0, "abc", 3, gp, 2) = 0);
+    ASSERT(NanoVG.TextBreakLines(NIL, "abc", 3, 100.0, tr, 2) = 0);
+    Out.String("nvg headless ok"); Out.Ln
+  END LifecycleTest.

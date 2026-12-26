@@ -1,0 +1,91 @@
+#ifndef NANOVG_GL_LOAD_H
+#define NANOVG_GL_LOAD_H
+
+#include <SDL3/SDL.h>
+#define SDL_OPENGL_1_FUNCTION_TYPEDEFS 1
+#define NO_SDL_GLEXT 1
+#include <SDL3/SDL_opengl.h>
+#include <GL/glcorearb.h>
+
+#define NVG_GL_FUNCTIONS(X) \
+	X(PFNGLACTIVETEXTUREPROC, glActiveTexture) \
+	X(PFNGLATTACHSHADERPROC, glAttachShader) \
+	X(PFNGLBINDATTRIBLOCATIONPROC, glBindAttribLocation) \
+	X(PFNGLBINDBUFFERPROC, glBindBuffer) \
+	X(PFNGLBINDBUFFERRANGEPROC, glBindBufferRange) \
+	X(PFNGLBINDTEXTUREPROC, glBindTexture) \
+	X(PFNGLBINDVERTEXARRAYPROC, glBindVertexArray) \
+	X(PFNGLBLENDFUNCSEPARATEPROC, glBlendFuncSeparate) \
+	X(PFNGLBUFFERDATAPROC, glBufferData) \
+	X(PFNGLCOLORMASKPROC, glColorMask) \
+	X(PFNGLCOMPILESHADERPROC, glCompileShader) \
+	X(PFNGLCREATEPROGRAMPROC, glCreateProgram) \
+	X(PFNGLCREATESHADERPROC, glCreateShader) \
+	X(PFNGLCULLFACEPROC, glCullFace) \
+	X(PFNGLDELETEBUFFERSPROC, glDeleteBuffers) \
+	X(PFNGLDELETEPROGRAMPROC, glDeleteProgram) \
+	X(PFNGLDELETESHADERPROC, glDeleteShader) \
+	X(PFNGLDELETETEXTURESPROC, glDeleteTextures) \
+	X(PFNGLDELETEVERTEXARRAYSPROC, glDeleteVertexArrays) \
+	X(PFNGLDISABLEPROC, glDisable) \
+	X(PFNGLDISABLEVERTEXATTRIBARRAYPROC, glDisableVertexAttribArray) \
+	X(PFNGLDRAWARRAYSPROC, glDrawArrays) \
+	X(PFNGLENABLEPROC, glEnable) \
+	X(PFNGLENABLEVERTEXATTRIBARRAYPROC, glEnableVertexAttribArray) \
+	X(PFNGLFINISHPROC, glFinish) \
+	X(PFNGLFRONTFACEPROC, glFrontFace) \
+	X(PFNGLGENBUFFERSPROC, glGenBuffers) \
+	X(PFNGLGENTEXTURESPROC, glGenTextures) \
+	X(PFNGLGENVERTEXARRAYSPROC, glGenVertexArrays) \
+	X(PFNGLGENERATEMIPMAPPROC, glGenerateMipmap) \
+	X(PFNGLGETERRORPROC, glGetError) \
+	X(PFNGLGETINTEGERVPROC, glGetIntegerv) \
+	X(PFNGLGETPROGRAMINFOLOGPROC, glGetProgramInfoLog) \
+	X(PFNGLGETPROGRAMIVPROC, glGetProgramiv) \
+	X(PFNGLGETSHADERINFOLOGPROC, glGetShaderInfoLog) \
+	X(PFNGLGETSHADERIVPROC, glGetShaderiv) \
+	X(PFNGLGETUNIFORMBLOCKINDEXPROC, glGetUniformBlockIndex) \
+	X(PFNGLGETUNIFORMLOCATIONPROC, glGetUniformLocation) \
+	X(PFNGLLINKPROGRAMPROC, glLinkProgram) \
+	X(PFNGLPIXELSTOREIPROC, glPixelStorei) \
+	X(PFNGLSHADERSOURCEPROC, glShaderSource) \
+	X(PFNGLSTENCILFUNCPROC, glStencilFunc) \
+	X(PFNGLSTENCILMASKPROC, glStencilMask) \
+	X(PFNGLSTENCILOPPROC, glStencilOp) \
+	X(PFNGLSTENCILOPSEPARATEPROC, glStencilOpSeparate) \
+	X(PFNGLTEXIMAGE2DPROC, glTexImage2D) \
+	X(PFNGLTEXPARAMETERIPROC, glTexParameteri) \
+	X(PFNGLTEXSUBIMAGE2DPROC, glTexSubImage2D) \
+	X(PFNGLUNIFORM1IPROC, glUniform1i) \
+	X(PFNGLUNIFORM2FVPROC, glUniform2fv) \
+	X(PFNGLUNIFORM4FVPROC, glUniform4fv) \
+	X(PFNGLUNIFORMBLOCKBINDINGPROC, glUniformBlockBinding) \
+	X(PFNGLUSEPROGRAMPROC, glUseProgram) \
+	X(PFNGLVERTEXATTRIBPOINTERPROC, glVertexAttribPointer) \
+	X(PFNGLGENFRAMEBUFFERSPROC, glGenFramebuffers) \
+	X(PFNGLDELETEFRAMEBUFFERSPROC, glDeleteFramebuffers) \
+	X(PFNGLBINDFRAMEBUFFERPROC, glBindFramebuffer) \
+	X(PFNGLCHECKFRAMEBUFFERSTATUSPROC, glCheckFramebufferStatus) \
+	X(PFNGLFRAMEBUFFERTEXTURE2DPROC, glFramebufferTexture2D) \
+	X(PFNGLFRAMEBUFFERRENDERBUFFERPROC, glFramebufferRenderbuffer) \
+	X(PFNGLGENRENDERBUFFERSPROC, glGenRenderbuffers) \
+	X(PFNGLDELETERENDERBUFFERSPROC, glDeleteRenderbuffers) \
+	X(PFNGLBINDRENDERBUFFERPROC, glBindRenderbuffer) \
+	X(PFNGLRENDERBUFFERSTORAGEPROC, glRenderbufferStorage)
+
+#define NVG_DECLARE(fn_type__, name__) static fn_type__ pfn_##name__;
+NVG_GL_FUNCTIONS(NVG_DECLARE)
+#undef NVG_DECLARE
+
+
+static int nvgl_load_(SDL_FunctionPointer (*get_proc_)(const char *), const char **missing_)
+{
+#define NVG_LOAD(fn_type__, name__) \
+	pfn_##name__ = (fn_type__) get_proc_(#name__); \
+	if (pfn_##name__ == NULL) { if (missing_ != NULL) *missing_ = #name__; return 0; }
+	NVG_GL_FUNCTIONS(NVG_LOAD)
+#undef NVG_LOAD
+	return 1;
+}
+
+#endif

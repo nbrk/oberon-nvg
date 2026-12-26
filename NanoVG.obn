@@ -1,0 +1,559 @@
+MODULE NanoVG;
+
+  CONST
+    CreateAntialias* = 1;
+    CreateStencilStrokes* = 2;
+    CreateDebug* = 4;
+
+    CCW* = 1;
+    CW* = 2;
+    Solid* = 1;
+    Hole* = 2;
+
+    Butt* = 0;
+    Round* = 1;
+    Square* = 2;
+    Bevel* = 3;
+    Miter* = 4;
+
+    AlignLeft* = 1;
+    AlignCenter* = 2;
+    AlignRight* = 4;
+    AlignTop* = 8;
+    AlignMiddle* = 16;
+    AlignBottom* = 32;
+    AlignBaseline* = 64;
+
+    BlendZero* = 1;
+    BlendOne* = 2;
+    BlendSrcColor* = 4;
+    BlendOneMinusSrcColor* = 8;
+    BlendDstColor* = 16;
+    BlendOneMinusDstColor* = 32;
+    BlendSrcAlpha* = 64;
+    BlendOneMinusSrcAlpha* = 128;
+    BlendDstAlpha* = 256;
+    BlendOneMinusDstAlpha* = 512;
+    BlendSrcAlphaSaturate* = 1024;
+
+    CompositeSourceOver* = 0;
+    CompositeSourceIn* = 1;
+    CompositeSourceOut* = 2;
+    CompositeAtop* = 3;
+    CompositeDestinationOver* = 4;
+    CompositeDestinationIn* = 5;
+    CompositeDestinationOut* = 6;
+    CompositeDestinationAtop* = 7;
+    CompositeLighter* = 8;
+    CompositeCopy* = 9;
+    CompositeXor* = 10;
+
+    ImageGenerateMipmaps* = 1;
+    ImageRepeatX* = 2;
+    ImageRepeatY* = 4;
+    ImageFlipY* = 8;
+    ImagePremultiplied* = 16;
+    ImageNearest* = 32;
+    ImageNoDelete* = 65536;
+
+    NoImage* = 0;
+    NoFont* = -1;
+
+  TYPE
+    Image* = INTEGER;
+    Font* = INTEGER;
+
+    Color* = RECORD
+      r*, g*, b*, a*: REAL
+    END;
+
+    Paint* = RECORD
+      xform*: ARRAY 6 OF REAL;
+      extent*: ARRAY 2 OF REAL;
+      radius*, feather*: REAL;
+      innerColor*, outerColor*: Color;
+      image*: Image
+    END;
+
+    Matrix* = ARRAY 6 OF REAL;
+
+    Bounds* = RECORD
+      minX*, minY*, maxX*, maxY*: REAL
+    END;
+
+    GlyphPosition* = RECORD
+      offset*: INTEGER;
+      x*, minX*, maxX*: REAL
+    END;
+
+    TextRow* = RECORD
+      start*, end*, next*: INTEGER;
+      width*, minX*, maxX*: REAL
+    END;
+
+    Context* = POINTER TO ContextDesc;
+    ContextDesc = RECORD
+      unused: INTEGER
+    END;
+
+    Framebuffer* = POINTER TO FramebufferDesc;
+    FramebufferDesc = RECORD
+      unused: INTEGER
+    END;
+
+  PROCEDURE CreateContext*(flags: INTEGER; VAR ok: BOOLEAN): Context;
+  BEGIN
+    ok := FALSE;
+    RETURN NIL
+  END CreateContext;
+
+  PROCEDURE DestroyContext*(ctx: Context);
+  BEGIN
+  END DestroyContext;
+
+  PROCEDURE CreateFramebuffer*(ctx: Context; w, h, imageFlags: INTEGER; VAR ok: BOOLEAN): Framebuffer;
+  BEGIN
+    ok := FALSE;
+    RETURN NIL
+  END CreateFramebuffer;
+
+  PROCEDURE BindFramebuffer*(fb: Framebuffer);
+  BEGIN
+  END BindFramebuffer;
+
+  PROCEDURE DestroyFramebuffer*(fb: Framebuffer);
+  BEGIN
+  END DestroyFramebuffer;
+
+  PROCEDURE BeginFrame*(ctx: Context; windowWidth, windowHeight, devicePixelRatio: REAL);
+  BEGIN
+  END BeginFrame;
+
+  PROCEDURE CancelFrame*(ctx: Context);
+  BEGIN
+  END CancelFrame;
+
+  PROCEDURE EndFrame*(ctx: Context);
+  BEGIN
+  END EndFrame;
+
+  PROCEDURE GlobalCompositeOperation*(ctx: Context; op: INTEGER);
+  BEGIN
+  END GlobalCompositeOperation;
+
+  PROCEDURE GlobalCompositeBlendFunc*(ctx: Context; sfactor, dfactor: INTEGER);
+  BEGIN
+  END GlobalCompositeBlendFunc;
+
+  PROCEDURE GlobalCompositeBlendFuncSeparate*(ctx: Context; srcRGB, dstRGB, srcAlpha, dstAlpha: INTEGER);
+  BEGIN
+  END GlobalCompositeBlendFuncSeparate;
+
+  PROCEDURE RGB*(r, g, b: INTEGER; VAR color: Color);
+  BEGIN
+  END RGB;
+
+  PROCEDURE RGBf*(r, g, b: REAL; VAR color: Color);
+  BEGIN
+  END RGBf;
+
+  PROCEDURE RGBA*(r, g, b, a: INTEGER; VAR color: Color);
+  BEGIN
+  END RGBA;
+
+  PROCEDURE RGBAf*(r, g, b, a: REAL; VAR color: Color);
+  BEGIN
+  END RGBAf;
+
+  PROCEDURE LerpRGBA*(c0, c1: Color; u: REAL; VAR color: Color);
+  BEGIN
+  END LerpRGBA;
+
+  PROCEDURE TransRGBA*(c0: Color; a: INTEGER; VAR color: Color);
+  BEGIN
+  END TransRGBA;
+
+  PROCEDURE TransRGBAf*(c0: Color; a: REAL; VAR color: Color);
+  BEGIN
+  END TransRGBAf;
+
+  PROCEDURE HSL*(h, s, l: REAL; VAR color: Color);
+  BEGIN
+  END HSL;
+
+  PROCEDURE HSLA*(h, s, l: REAL; a: INTEGER; VAR color: Color);
+  BEGIN
+  END HSLA;
+
+  PROCEDURE Save*(ctx: Context);
+  BEGIN
+  END Save;
+
+  PROCEDURE Restore*(ctx: Context);
+  BEGIN
+  END Restore;
+
+  PROCEDURE Reset*(ctx: Context);
+  BEGIN
+  END Reset;
+
+  PROCEDURE ShapeAntiAlias*(ctx: Context; enabled: BOOLEAN);
+  BEGIN
+  END ShapeAntiAlias;
+
+  PROCEDURE StrokeColor*(ctx: Context; color: Color);
+  BEGIN
+  END StrokeColor;
+
+  PROCEDURE StrokePaint*(ctx: Context; paint: Paint);
+  BEGIN
+  END StrokePaint;
+
+  PROCEDURE FillColor*(ctx: Context; color: Color);
+  BEGIN
+  END FillColor;
+
+  PROCEDURE FillPaint*(ctx: Context; paint: Paint);
+  BEGIN
+  END FillPaint;
+
+  PROCEDURE MiterLimit*(ctx: Context; limit: REAL);
+  BEGIN
+  END MiterLimit;
+
+  PROCEDURE StrokeWidth*(ctx: Context; size: REAL);
+  BEGIN
+  END StrokeWidth;
+
+  PROCEDURE LineCap*(ctx: Context; cap: INTEGER);
+  BEGIN
+  END LineCap;
+
+  PROCEDURE LineJoin*(ctx: Context; join: INTEGER);
+  BEGIN
+  END LineJoin;
+
+  PROCEDURE GlobalAlpha*(ctx: Context; alpha: REAL);
+  BEGIN
+  END GlobalAlpha;
+
+  PROCEDURE ResetTransform*(ctx: Context);
+  BEGIN
+  END ResetTransform;
+
+  PROCEDURE Transform*(ctx: Context; a, b, c, d, e, f: REAL);
+  BEGIN
+  END Transform;
+
+  PROCEDURE Translate*(ctx: Context; x, y: REAL);
+  BEGIN
+  END Translate;
+
+  PROCEDURE Rotate*(ctx: Context; angle: REAL);
+  BEGIN
+  END Rotate;
+
+  PROCEDURE SkewX*(ctx: Context; angle: REAL);
+  BEGIN
+  END SkewX;
+
+  PROCEDURE SkewY*(ctx: Context; angle: REAL);
+  BEGIN
+  END SkewY;
+
+  PROCEDURE Scale*(ctx: Context; x, y: REAL);
+  BEGIN
+  END Scale;
+
+  PROCEDURE CurrentTransform*(ctx: Context; VAR xform: Matrix);
+  BEGIN
+  END CurrentTransform;
+
+  PROCEDURE TransformIdentity*(VAR dst: Matrix);
+  BEGIN
+  END TransformIdentity;
+
+  PROCEDURE TransformTranslate*(VAR dst: Matrix; tx, ty: REAL);
+  BEGIN
+  END TransformTranslate;
+
+  PROCEDURE TransformScale*(VAR dst: Matrix; sx, sy: REAL);
+  BEGIN
+  END TransformScale;
+
+  PROCEDURE TransformRotate*(VAR dst: Matrix; a: REAL);
+  BEGIN
+  END TransformRotate;
+
+  PROCEDURE TransformSkewX*(VAR dst: Matrix; a: REAL);
+  BEGIN
+  END TransformSkewX;
+
+  PROCEDURE TransformSkewY*(VAR dst: Matrix; a: REAL);
+  BEGIN
+  END TransformSkewY;
+
+  PROCEDURE TransformMultiply*(VAR dst: Matrix; src: Matrix);
+  BEGIN
+  END TransformMultiply;
+
+  PROCEDURE TransformPremultiply*(VAR dst: Matrix; src: Matrix);
+  BEGIN
+  END TransformPremultiply;
+
+  PROCEDURE TransformInverse*(VAR dst: Matrix; src: Matrix): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END TransformInverse;
+
+  PROCEDURE TransformPoint*(xform: Matrix; srcX, srcY: REAL; VAR dstX, dstY: REAL);
+  BEGIN
+  END TransformPoint;
+
+  PROCEDURE DegToRad*(deg: REAL): REAL;
+  BEGIN
+    RETURN 0.0
+  END DegToRad;
+
+  PROCEDURE RadToDeg*(rad: REAL): REAL;
+  BEGIN
+    RETURN 0.0
+  END RadToDeg;
+
+  PROCEDURE CreateImage*(ctx: Context; filename: ARRAY OF CHAR; filenameLen: INTEGER; imageFlags: INTEGER; VAR ok: BOOLEAN): Image;
+  BEGIN
+    RETURN 0
+  END CreateImage;
+
+  PROCEDURE CreateImageMem*(ctx: Context; imageFlags: INTEGER; data: ARRAY OF CHAR; dataLen: INTEGER; VAR ok: BOOLEAN): Image;
+  BEGIN
+    RETURN 0
+  END CreateImageMem;
+
+  PROCEDURE CreateImageRGBA*(ctx: Context; w, h, imageFlags: INTEGER; data: ARRAY OF CHAR; dataLen: INTEGER; VAR ok: BOOLEAN): Image;
+  BEGIN
+    RETURN 0
+  END CreateImageRGBA;
+
+  PROCEDURE UpdateImage*(ctx: Context; image: Image; data: ARRAY OF CHAR; dataLen: INTEGER);
+  BEGIN
+  END UpdateImage;
+
+  PROCEDURE ImageSize*(ctx: Context; image: Image; VAR w, h: INTEGER);
+  BEGIN
+  END ImageSize;
+
+  PROCEDURE DeleteImage*(ctx: Context; image: Image);
+  BEGIN
+  END DeleteImage;
+
+  PROCEDURE CreateImageFromHandle*(ctx: Context; textureId, w, h, imageFlags: INTEGER; VAR ok: BOOLEAN): Image;
+  BEGIN
+    RETURN 0
+  END CreateImageFromHandle;
+
+  PROCEDURE ImageHandle*(ctx: Context; image: Image): INTEGER;
+  BEGIN
+    RETURN 0
+  END ImageHandle;
+
+  PROCEDURE LinearGradient*(ctx: Context; sx, sy, ex, ey: REAL; inner, outer: Color; VAR paint: Paint);
+  BEGIN
+  END LinearGradient;
+
+  PROCEDURE BoxGradient*(ctx: Context; x, y, w, h, r, f: REAL; inner, outer: Color; VAR paint: Paint);
+  BEGIN
+  END BoxGradient;
+
+  PROCEDURE RadialGradient*(ctx: Context; cx, cy, inr, outr: REAL; inner, outer: Color; VAR paint: Paint);
+  BEGIN
+  END RadialGradient;
+
+  PROCEDURE ImagePattern*(ctx: Context; ox, oy, ex, ey, angle: REAL; image: Image; alpha: REAL; VAR paint: Paint);
+  BEGIN
+  END ImagePattern;
+
+  PROCEDURE Scissor*(ctx: Context; x, y, w, h: REAL);
+  BEGIN
+  END Scissor;
+
+  PROCEDURE IntersectScissor*(ctx: Context; x, y, w, h: REAL);
+  BEGIN
+  END IntersectScissor;
+
+  PROCEDURE ResetScissor*(ctx: Context);
+  BEGIN
+  END ResetScissor;
+
+  PROCEDURE BeginPath*(ctx: Context);
+  BEGIN
+  END BeginPath;
+
+  PROCEDURE MoveTo*(ctx: Context; x, y: REAL);
+  BEGIN
+  END MoveTo;
+
+  PROCEDURE LineTo*(ctx: Context; x, y: REAL);
+  BEGIN
+  END LineTo;
+
+  PROCEDURE BezierTo*(ctx: Context; c1x, c1y, c2x, c2y, x, y: REAL);
+  BEGIN
+  END BezierTo;
+
+  PROCEDURE QuadTo*(ctx: Context; cx, cy, x, y: REAL);
+  BEGIN
+  END QuadTo;
+
+  PROCEDURE ArcTo*(ctx: Context; x1, y1, x2, y2, radius: REAL);
+  BEGIN
+  END ArcTo;
+
+  PROCEDURE ClosePath*(ctx: Context);
+  BEGIN
+  END ClosePath;
+
+  PROCEDURE PathWinding*(ctx: Context; dir: INTEGER);
+  BEGIN
+  END PathWinding;
+
+  PROCEDURE Arc*(ctx: Context; cx, cy, r, a0, a1: REAL; dir: INTEGER);
+  BEGIN
+  END Arc;
+
+  PROCEDURE Rect*(ctx: Context; x, y, w, h: REAL);
+  BEGIN
+  END Rect;
+
+  PROCEDURE RoundedRect*(ctx: Context; x, y, w, h, r: REAL);
+  BEGIN
+  END RoundedRect;
+
+  PROCEDURE RoundedRectVarying*(ctx: Context; x, y, w, h, radTopLeft, radTopRight, radBottomRight, radBottomLeft: REAL);
+  BEGIN
+  END RoundedRectVarying;
+
+  PROCEDURE Ellipse*(ctx: Context; cx, cy, rx, ry: REAL);
+  BEGIN
+  END Ellipse;
+
+  PROCEDURE Circle*(ctx: Context; cx, cy, r: REAL);
+  BEGIN
+  END Circle;
+
+  PROCEDURE Fill*(ctx: Context);
+  BEGIN
+  END Fill;
+
+  PROCEDURE Stroke*(ctx: Context);
+  BEGIN
+  END Stroke;
+
+  PROCEDURE CreateFont*(ctx: Context; name: ARRAY OF CHAR; nameLen: INTEGER; filename: ARRAY OF CHAR; filenameLen: INTEGER; VAR ok: BOOLEAN): Font;
+  BEGIN
+    RETURN 0
+  END CreateFont;
+
+  PROCEDURE CreateFontAtIndex*(ctx: Context; name: ARRAY OF CHAR; nameLen: INTEGER; filename: ARRAY OF CHAR; filenameLen: INTEGER; fontIndex: INTEGER; VAR ok: BOOLEAN): Font;
+  BEGIN
+    RETURN 0
+  END CreateFontAtIndex;
+
+  PROCEDURE CreateFontMem*(ctx: Context; name: ARRAY OF CHAR; nameLen: INTEGER; data: ARRAY OF CHAR; dataLen: INTEGER; VAR ok: BOOLEAN): Font;
+  BEGIN
+    RETURN 0
+  END CreateFontMem;
+
+  PROCEDURE CreateFontMemAtIndex*(ctx: Context; name: ARRAY OF CHAR; nameLen: INTEGER; data: ARRAY OF CHAR; dataLen: INTEGER; fontIndex: INTEGER; VAR ok: BOOLEAN): Font;
+  BEGIN
+    RETURN 0
+  END CreateFontMemAtIndex;
+
+  PROCEDURE FindFont*(ctx: Context; name: ARRAY OF CHAR; nameLen: INTEGER): Font;
+  BEGIN
+    RETURN 0
+  END FindFont;
+
+  PROCEDURE AddFallbackFontId*(ctx: Context; baseFont, fallbackFont: Font): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END AddFallbackFontId;
+
+  PROCEDURE AddFallbackFont*(ctx: Context; baseFont: ARRAY OF CHAR; baseLen: INTEGER; fallbackFont: ARRAY OF CHAR; fallbackLen: INTEGER): BOOLEAN;
+  BEGIN
+    RETURN FALSE
+  END AddFallbackFont;
+
+  PROCEDURE ResetFallbackFontsId*(ctx: Context; baseFont: Font);
+  BEGIN
+  END ResetFallbackFontsId;
+
+  PROCEDURE ResetFallbackFonts*(ctx: Context; baseFont: ARRAY OF CHAR; baseLen: INTEGER);
+  BEGIN
+  END ResetFallbackFonts;
+
+  PROCEDURE FontSize*(ctx: Context; size: REAL);
+  BEGIN
+  END FontSize;
+
+  PROCEDURE FontBlur*(ctx: Context; blur: REAL);
+  BEGIN
+  END FontBlur;
+
+  PROCEDURE TextLetterSpacing*(ctx: Context; spacing: REAL);
+  BEGIN
+  END TextLetterSpacing;
+
+  PROCEDURE TextLineHeight*(ctx: Context; lineHeight: REAL);
+  BEGIN
+  END TextLineHeight;
+
+  PROCEDURE TextAlign*(ctx: Context; align: INTEGER);
+  BEGIN
+  END TextAlign;
+
+  PROCEDURE FontFaceId*(ctx: Context; font: Font);
+  BEGIN
+  END FontFaceId;
+
+  PROCEDURE FontFace*(ctx: Context; font: ARRAY OF CHAR; fontLen: INTEGER);
+  BEGIN
+  END FontFace;
+
+  PROCEDURE Text*(ctx: Context; x, y: REAL; text: ARRAY OF CHAR; textLen: INTEGER): REAL;
+  BEGIN
+    RETURN 0.0
+  END Text;
+
+  PROCEDURE TextBox*(ctx: Context; x, y, breakRowWidth: REAL; text: ARRAY OF CHAR; textLen: INTEGER);
+  BEGIN
+  END TextBox;
+
+  PROCEDURE TextBounds*(ctx: Context; x, y: REAL; text: ARRAY OF CHAR; textLen: INTEGER; VAR bounds: Bounds): REAL;
+  BEGIN
+    RETURN 0.0
+  END TextBounds;
+
+  PROCEDURE TextBoxBounds*(ctx: Context; x, y, breakRowWidth: REAL; text: ARRAY OF CHAR; textLen: INTEGER; VAR bounds: Bounds);
+  BEGIN
+  END TextBoxBounds;
+
+  PROCEDURE TextGlyphPositions*(ctx: Context; x, y: REAL; text: ARRAY OF CHAR; textLen: INTEGER; VAR positions: ARRAY OF GlyphPosition; maxPositions: INTEGER): INTEGER;
+  BEGIN
+    RETURN 0
+  END TextGlyphPositions;
+
+  PROCEDURE TextMetrics*(ctx: Context; VAR ascender, descender, lineHeight: REAL);
+  BEGIN
+  END TextMetrics;
+
+  PROCEDURE TextBreakLines*(ctx: Context; text: ARRAY OF CHAR; textLen: INTEGER; breakRowWidth: REAL; VAR rows: ARRAY OF TextRow; maxRows: INTEGER): INTEGER;
+  BEGIN
+    RETURN 0
+  END TextBreakLines;
+
+  PROCEDURE DebugDumpPathCache*(ctx: Context);
+  BEGIN
+  END DebugDumpPathCache;
+
+END NanoVG.
